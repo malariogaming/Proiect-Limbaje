@@ -1,0 +1,29 @@
+# Gramatica MiniLang: nucleu + optiunea A (numere reale)
+# Terminalele sunt clasele de atomi: ID, NUM (literal intreg), REAL (literal real), cuvintele cheie si operatorii
+#
+# else se leagă de cel mai apropiat if fara else: o instructiune „inchisa” are toate if-urile cu else,
+# o instructiune „deschisa” are cel putin un if fara else; intre if si else poate sta numai o instructiune inchisa.
+Program -> ListaInstr
+ListaInstr -> Instr ListaInstr | ε
+Instr -> Inchisa | Deschisa
+Inchisa -> if ( Expr ) Inchisa else Inchisa | while ( Expr ) Inchisa | Simpla
+Deschisa -> if ( Expr ) DeschisaR | while ( Expr ) Deschisa
+DeschisaR -> Instr | Inchisa else Deschisa
+Simpla -> Tip ID DeclR | ID = Expr ; | print ( Expr ) ; | read ( ID ) ; | { ListaInstr }
+DeclR -> ; | = Expr ;
+Tip -> int | bool | double
+# expresii: un neterminal pe nivel de precedenta, de la cea mai mică (||) la cea mai mare (unari)
+Expr -> Si SauR
+SauR -> || Si SauR | ε
+Si -> Egal SiR
+SiR -> && Egal SiR | ε
+Egal -> Rel EgalR
+EgalR -> == Rel EgalR | != Rel EgalR | ε
+Rel -> Adit RelR
+RelR -> < Adit RelR | <= Adit RelR | > Adit RelR | >= Adit RelR | ε
+Adit -> Mult AditR
+AditR -> + Mult AditR | - Mult AditR | ε
+Mult -> Unar MultR
+MultR -> * Unar MultR | / Unar MultR | % Unar MultR | ε
+Unar -> - Unar | ! Unar | Primar
+Primar -> NUM | REAL | true | false | ID | ( Expr ) | int ( Expr ) | double ( Expr )

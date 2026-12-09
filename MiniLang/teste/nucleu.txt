@@ -1,0 +1,12 @@
+// suma cifrelor lui n (foloseste toti atomii nucleului)
+int n;
+read(n);
+int s = 0;
+bool gata = false;
+while (n > 0 && !gata) {
+    s = s + n % 10;
+    n = n / 10;
+    if (s >= 100 || n <= 0) { gata = true; } else { gata = s == -1; }
+}
+print(s != 0);
+print(s * 2 - 1 < 10);

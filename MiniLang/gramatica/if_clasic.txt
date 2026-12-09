@@ -1,0 +1,4 @@
+Program -> ListaInstr
+ListaInstr -> Instr ListaInstr | ε
+Instr -> if ( ID ) Instr Altfel | while ( ID ) Instr | print ( NUM ) ;
+Altfel -> else Instr | ε

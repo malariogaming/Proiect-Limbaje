@@ -1,0 +1,101 @@
+Gramatica MiniLang (nucleu + opțiunea A):
+  Program    → ListaInstr
+  ListaInstr → Instr ListaInstr | ε
+  Instr      → Inchisa | Deschisa
+  Inchisa    → if ( Expr ) Inchisa else Inchisa | while ( Expr ) Inchisa | Simpla
+  Deschisa   → if ( Expr ) DeschisaR | while ( Expr ) Deschisa
+  DeschisaR  → Instr | Inchisa else Deschisa
+  Simpla     → Tip ID DeclR | ID = Expr ; | print ( Expr ) ; | read ( ID ) ; | { ListaInstr }
+  DeclR      → ; | = Expr ;
+  Tip        → int | bool | double
+  Expr       → Si SauR
+  SauR       → || Si SauR | ε
+  Si         → Egal SiR
+  SiR        → && Egal SiR | ε
+  Egal       → Rel EgalR
+  EgalR      → == Rel EgalR | != Rel EgalR | ε
+  Rel        → Adit RelR
+  RelR       → < Adit RelR | <= Adit RelR | > Adit RelR | >= Adit RelR | ε
+  Adit       → Mult AditR
+  AditR      → + Mult AditR | - Mult AditR | ε
+  Mult       → Unar MultR
+  MultR      → * Unar MultR | / Unar MultR | % Unar MultR | ε
+  Unar       → - Unar | ! Unar | Primar
+  Primar     → NUM | REAL | true | false | ID | ( Expr ) | int ( Expr ) | double ( Expr )
+
+Recursivitatea la stânga:
+  fără recursivitate la stânga
+
+Factorizarea:
+  nicio pereche de alternative care încep cu același simbol
+
+Numărul derivărilor stângi (1 = o singură interpretare):
+  1   print ( NUM - NUM - NUM ) ;
+  1   print ( NUM + NUM * NUM ) ;
+  1   print ( true || false && false ) ;
+  1   print ( ID < ID == ID > ID ) ;
+  1   print ( ! ID && - ID < NUM ) ;
+  1   double ID = int ( ID + REAL ) / NUM ;
+  1   if ( ID ) if ( ID ) print ( NUM ) ; else print ( NUM ) ;
+  1   if ( ID ) while ( ID ) if ( ID ) ID = NUM ; else ID = NUM ;
+  1   if ( ID ) { ID = NUM ; } else if ( ID ) { read ( ID ) ; } else { }
+
+Arborele de derivare pentru 10 - 4 - 3:
+    Program
+    └─ ListaInstr
+       ├─ Instr
+       │  └─ Inchisa
+       │     └─ Simpla
+       │        ├─ print
+       │        ├─ (
+       │        ├─ Expr
+       │        │  ├─ Si
+       │        │  │  ├─ Egal
+       │        │  │  │  ├─ Rel
+       │        │  │  │  │  ├─ Adit
+       │        │  │  │  │  │  ├─ Mult
+       │        │  │  │  │  │  │  ├─ Unar
+       │        │  │  │  │  │  │  │  └─ Primar
+       │        │  │  │  │  │  │  │     └─ NUM
+       │        │  │  │  │  │  │  └─ MultR
+       │        │  │  │  │  │  │     └─ ε
+       │        │  │  │  │  │  └─ AditR
+       │        │  │  │  │  │     ├─ -
+       │        │  │  │  │  │     ├─ Mult
+       │        │  │  │  │  │     │  ├─ Unar
+       │        │  │  │  │  │     │  │  └─ Primar
+       │        │  │  │  │  │     │  │     └─ NUM
+       │        │  │  │  │  │     │  └─ MultR
+       │        │  │  │  │  │     │     └─ ε
+       │        │  │  │  │  │     └─ AditR
+       │        │  │  │  │  │        ├─ -
+       │        │  │  │  │  │        ├─ Mult
+       │        │  │  │  │  │        │  ├─ Unar
+       │        │  │  │  │  │        │  │  └─ Primar
+       │        │  │  │  │  │        │  │     └─ NUM
+       │        │  │  │  │  │        │  └─ MultR
+       │        │  │  │  │  │        │     └─ ε
+       │        │  │  │  │  │        └─ AditR
+       │        │  │  │  │  │           └─ ε
+       │        │  │  │  │  └─ RelR
+       │        │  │  │  │     └─ ε
+       │        │  │  │  └─ EgalR
+       │        │  │  │     └─ ε
+       │        │  │  └─ SiR
+       │        │  │     └─ ε
+       │        │  └─ SauR
+       │        │     └─ ε
+       │        ├─ )
+       │        └─ ;
+       └─ ListaInstr
+          └─ ε
+
+Comparație: varianta clasică a lui if:
+  Program    → ListaInstr
+  ListaInstr → Instr ListaInstr | ε
+  Instr      → if ( ID ) Instr Altfel | while ( ID ) Instr | print ( NUM ) ;
+  Altfel     → else Instr | ε
+if ( ID ) if ( ID ) print ( NUM ) ; else print ( NUM ) ;: 2 derivări stângi
+    Program ⇒ ListaInstr ⇒ Instr ListaInstr ⇒ if ( ID ) Instr Altfel ListaInstr ⇒ if ( ID ) if ( ID ) Instr Altfel Altfel ListaInstr ⇒ if ( ID ) if ( ID ) print ( NUM ) ; Altfel Altfel ListaInstr ⇒ if ( ID ) if ( ID ) print ( NUM ) ; else Instr Altfel ListaInstr ⇒ if ( ID ) if ( ID ) print ( NUM ) ; else print ( NUM ) ; Altfel ListaInstr ⇒ if ( ID ) if ( ID ) print ( NUM ) ; else print ( NUM ) ; ListaInstr ⇒ if ( ID ) if ( ID ) print ( NUM ) ; else print ( NUM ) ;
+    Program ⇒ ListaInstr ⇒ Instr ListaInstr ⇒ if ( ID ) Instr Altfel ListaInstr ⇒ if ( ID ) if ( ID ) Instr Altfel Altfel ListaInstr ⇒ if ( ID ) if ( ID ) print ( NUM ) ; Altfel Altfel ListaInstr ⇒ if ( ID ) if ( ID ) print ( NUM ) ; Altfel ListaInstr ⇒ if ( ID ) if ( ID ) print ( NUM ) ; else Instr ListaInstr ⇒ if ( ID ) if ( ID ) print ( NUM ) ; else print ( NUM ) ; ListaInstr ⇒ if ( ID ) if ( ID ) print ( NUM ) ; else print ( NUM ) ;
+Propoziții de cel mult 18 atomi: 35 și 35; limbaje egale pe acest domeniu: da

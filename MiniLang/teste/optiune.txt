@@ -1,0 +1,5 @@
+// literali reali, expresii mixte si conversii (optiunea A)
+double r = 2.5e-3;
+double mare = 1E6 + 1.0e+10;
+int n = int(r * 3.14) + 007;
+print(double(n) / 2);
