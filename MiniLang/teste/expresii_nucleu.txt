@@ -1,0 +1,7 @@
+// asociativitatea si precedenta operatorilor din nucleu (etapa 2)
+print(10 - 4 - 3);
+print(10 - (4 - 3));
+int a = 2 + 3 * 4 % 5;
+bool b = a < 7 == true && !(a != 2) || false;
+while (a > 0) a = a - 1;
+if (b) { print(- -a); } else { read(a); }
