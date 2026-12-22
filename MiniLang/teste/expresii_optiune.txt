@@ -1,0 +1,6 @@
+// literali reali si conversii in expresii (optiunea A, etapa 2)
+double pret = 1.25e2;
+double redus = pret - pret * 0.1 - 5;
+int rest = int(redus / 2.0) % 10;
+bool ieftin = double(rest) / 4 <= 1.5;
+print(-int(redus + 0.5));

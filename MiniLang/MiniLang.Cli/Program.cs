@@ -1,7 +1,7 @@
 // MiniLang - interpretor pentru un mini-limbaj imperativ (nucleu + optiunea A, numere reale)
 // Rulare:  minilang program.txt [--atomi | --arbore]
 //   --atomi   afiseaza tabelul atomilor si se opreste dupa analiza lexicala
-//   --arbore  afiseaza arborele sintactic abstract si se opreste dupa analiza sintactica (etapa 2)
+//   --arbore  afiseaza arborele sintactic abstract si se opreste dupa analiza sintactica
 
 using System.Globalization;
 using System.Text;
@@ -35,18 +35,22 @@ catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
 try
 {
     // etapa 1: analiza lexicala
-    var atomi = new AnalizorLexical(text).TotiAtomii();
     if (optAtomi)
     {
-        AfiseazaAtomi(atomi);
+        AfiseazaAtomi(new AnalizorLexical(text).TotiAtomii());
         return 0;
     }
 
-    // etapa 2: analiza sintactica (--arbore) se adauga aici
+    // etapa 2: analiza sintactica; analizorul cere atomii pe rand, deci se raporteaza prima eroare din text
+    var program = new AnalizorSintactic(text).AnalizeazaProgram();
+    if (optArbore)
+    {
+        AfisorArbore.Afiseaza(program, Console.Out);
+        return 0;
+    }
+
     // etapa 3: analiza semantica si interpretarea se adauga aici
-    Console.Error.WriteLine(optArbore
-        ? "Optiunea --arbore nu este inca implementata (etapa 2)."
-        : "Analiza lexicala s-a incheiat fara erori; etapele urmatoare nu sunt inca implementate.");
+    Console.Error.WriteLine($"Analiza sintactica s-a incheiat fara erori ({program.Instructiuni.Count} instructiuni); etapa 3 nu este inca implementata.");
     return 0;
 }
 catch (EroareMiniLang e)

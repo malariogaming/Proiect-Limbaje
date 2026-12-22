@@ -1,0 +1,11 @@
+// asociativitate, precedenta, else legat de cel mai apropiat if, blocuri (etapa 2)
+int x = 10 - 4 - 3;
+bool ok = !(x < 0) && x + 2 * 3 == 9 || false;
+read(x);
+if (x > 0)
+    if (x > 10) print(1);
+    else print(-x);
+while (x > 0) {
+    x = x - 1;
+}
+print(ok);

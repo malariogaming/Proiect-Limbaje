@@ -1,0 +1,8 @@
+// literali reali, tipul double si conversii (optiunea A, etapa 2)
+double t = 9.99;
+double suma;
+read(suma);
+int rotunjit = int(t + 0.5);
+suma = suma + double(rotunjit) / 2 - 1.0;
+if (suma >= 2.5e3) { print(int(suma)); } else { print(-suma * 2); }
+print(10 - 4 - 3);
